@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ServiceHub Training Simulation</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div id="app">
+        <header class="crm-header">
+            <div class="header-left">
+                <span class="customer-name-display">Alex Rivers</span>
+            </div>
+            <div class="header-right">
+                <button class="nav-btn">Wrap</button>
+                <button class="nav-btn">Refresh Info</button>
+            </div>
+        </header>
+
+        <nav class="main-tabs">
+            <button class="tab active">Customer</button>
+            <button class="tab">Order</button>
+            <button class="tab">Product</button>
+            <button class="tab">Knowledge <span class="badge">New</span></button>
+            <button class="tab">Search</button>
+        </nav>
+
+        <main class="content-area">
+            <aside class="actions-panel">
+                <button class="action-btn secondary">My Account</button>
+                <button class="action-btn link">Promo Code Search</button>
+                <button class="action-btn link">Rewards Management</button>
+            </aside>
+
+            <section class="profile-summary">
+                <div class="section-header">
+                    <h2>👤 Alex Rivers</h2>
+                </div>
+                
+                <div class="info-grid">
+                    <p><strong>Email Address:</strong> a.rivers@example.com</p>
+                    <p><strong>Contact Phone:</strong> 555-010-9988</p>
+                    <p><strong>Postal Code:</strong> 90210-4421</p>
+                    <p><strong>Customer ID:</strong> 774829104</p>
+                </div>
+
+                <hr>
+
+                <div class="loyalty-box">
+                    <h3>Loyalty</h3>
+                    <p>First order: <strong>12-Jan-2019</strong></p>
+                    <p>Total purchases: <strong>24</strong></p>
+                </div>
+
+                <div class="business-section">
+                    <div class="section-flex">
+                        <div class="table-container">
+                            <h3>Business Account</h3>
+                            <table class="data-table">
+                                <tr><td>Company Name</td><td>Rivers Design Studio</td></tr>
+                                <tr><td>Enrolled</td><td id="enroll-status">No</td></tr>
+                                <tr><td>Status</td><td class="status-cell">In Progress</td></tr>
+                                <tr><td>Account Manager</td><td>Support Team</td></tr>
+                            </table>
+                        </div>
+                        <div class="action-box">
+                            <button id="biz-acc-btn" class="action-btn outline">Business Account</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <div id="sim-overlay" class="overlay">
+            <div class="sim-card">
+                <div class="sim-header">
+                    <span id="step-indicator">Step 1 of 3</span>
+                    <button id="reset-sim">Reset</button>
+                </div>
+                <div class="sim-body">
+                    <p id="sim-text"></p>
+                </div>
+                <div id="sim-feedback" class="feedback-area hidden"></div>
+                <div id="decision-actions" class="hidden">
+                    <button class="choice-btn" onclick="handleDecision('approve')">Approve Enrollment</button>
+                    <button class="choice-btn" onclick="handleDecision('docs')">Request Documents</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
